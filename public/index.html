@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VidForge AI — Studio Generator Video</title>
+  <meta name="description" content="VidForge AI: aplikasi generator Text-to-Video & Image-to-Video yang modern dan profesional. Mode demo lokal tanpa API key, atau hubungkan provider AI Anda (Runway, Luma, Kling, Sora)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M26 20l20 12-20 12z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#7c3aed" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="VidForge AI" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#fff"/></svg>
+        </div>
+        <div class="brand-text">
+          <strong>VidForge <span>AI</span></strong>
+          <small>Video Generator Studio</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-page="studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.6L18 9.3l-4.2 1.7L12 15.6l-1.8-4.6L6 9.3l4.2-1.7L12 3Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>
+          Studio Generator
+        </button>
+        <button class="nav-item" data-page="gallery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Galeri Saya
+          <span class="nav-badge" id="galleryBadge">0</span>
+        </button>
+        <button class="nav-item" data-page="templates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5Z"/><path d="M3 13l9 5 9-5"/></svg>
+          Template Prompt
+        </button>
+        <button class="nav-item" data-page="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08A1.7 1.7 0 0 0 10.12 3V3a2 2 0 1 1 4 0v.09c0 .68.4 1.3 1.03 1.56.6.25 1.3.13 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08c.25.6.87 1.03 1.56 1.03H21a2 2 0 1 1 0 4h-.09c-.68 0-1.3.4-1.51 1Z"/></svg>
+          Pengaturan
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">
+          <span>Kredit Demo</span>
+          <strong id="creditRemaining">1.000</strong>
+        </div>
+        <div class="credit-bar"><span id="creditBar"></span></div>
+        <p id="creditNote">Mode Demo berjalan lokal di browser — tanpa API key, tanpa biaya.</p>
+        <button class="btn btn-ghost btn-block" id="btnSaveSidebar" type="button">Buka Pengaturan Provider</button>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="avatar">V</div>
+        <div>
+          <strong>Creator Studio</strong>
+          <small id="planLabel">Paket Demo Lokal</small>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ============ MAIN ============ -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="btnMobileMenu" type="button" aria-label="Buka menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">Studio Generator</h1>
+          <p id="pageSubtitle">Buat video sinematik dari teks atau gambar dalam hitungan detik.</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="globalSearch" type="search" placeholder="Cari di galeri… (Enter)" />
+          </label>
+          <span class="mode-badge" id="modeBadge">Demo Lokal</span>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema" title="Ganti tema terang/gelap">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button class="btn btn-primary btn-top-new" id="btnTopNew" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+            Video Baru
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ===== HALAMAN STUDIO ===== -->
+        <section class="page active" id="page-studio">
+          <div class="stats-row">
+            <div class="stat-card"><span class="stat-icon violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><div><strong id="statTotal">0</strong><small>Total Video</small></div></div>
+            <div class="stat-card"><span class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong id="statDone">0</strong><small>Selesai Dirender</small></div></div>
+            <div class="stat-card"><span class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5 3.5 12a5 5 0 1 1 7.3-6.6A5 5 0 1 1 20.5 12L12 20.5Z"/></svg></span><div><strong id="statFav">0</strong><small>Favorit</small></div></div>
+            <div class="stat-card"><span class="stat-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></span><div><strong id="statCredits">0</strong><small>Kredit Terpakai</small></div></div>
+          </div>
+
+          <div class="studio-grid">
+            <!-- Panel Generator -->
+            <div class="panel generator-panel">
+              <div class="mode-tabs" role="tablist">
+                <button class="mode-tab active" data-mode="text" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5h16v2M12 5v14m-4 0h8"/></svg>
+                  Text to Video
+                </button>
+                <button class="mode-tab" data-mode="image" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.4-4.4a1 1 0 0 0-1.4 0L8 18"/></svg>
+                  Image to Video
+                </button>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="promptInput">Deskripsikan video Anda</label>
+                  <span class="char-count"><span id="promptCount">0</span>/600</span>
+                </div>
+                <textarea id="promptInput" rows="4" maxlength="600" placeholder="Contoh: Seekor naga kecil terbang melintasi pegunungan bersalju saat matahari terbit, kamera bergerak maju perlahan…"></textarea>
+                <div class="prompt-tools">
+                  <button class="tool-btn" id="btnEnhance" type="button" title="Tambahkan detail sinematik otomatis">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.6L18 9.3l-4.2 1.7L12 15.6l-1.8-4.6L6 9.3l4.2-1.7L12 3Z"/></svg>
+                    Tingkatkan Prompt
+                  </button>
+                  <button class="tool-btn" id="btnRandomPrompt" type="button" title="Prompt acak untuk inspirasi">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+                    Acak
+                  </button>
+                  <button class="tool-btn" id="btnClearPrompt" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6"/></svg>
+                    Bersihkan
+                  </button>
+                </div>
+                <div class="quick-templates" id="quickTemplates" aria-label="Template cepat"></div>
+              </div>
+
+              <details class="negative-box">
+                <summary>Prompt negatif (hindari elemen ini)</summary>
+                <textarea id="negativeInput" rows="2" placeholder="blurry, low quality, watermark, flickering…"></textarea>
+                <button class="tool-btn small" id="btnNegativeDefault" type="button">Isi saran default</button>
+              </details>
+
+              <!-- Image to Video -->
+              <div class="field image-section" id="imageSection" hidden>
+                <label>Gambar sumber</label>
+                <div class="frames-grid">
+                  <div>
+                    <div class="dropzone" id="dropzoneStart" tabindex="0">
+                      <input type="file" id="fileStart" accept="image/*" hidden />
+                      <img id="startThumb" alt="Pratinjau frame awal" hidden />
+                      <div class="dropzone-empty" id="startEmpty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.4-4.4a1 1 0 0 0-1.4 0L8 18"/></svg>
+                        <strong>Frame Awal</strong>
+                        <small>Klik atau jatuhkan gambar di sini</small>
+                      </div>
+                      <button class="thumb-remove" id="btnRemoveStart" type="button" hidden aria-label="Hapus frame awal">×</button>
+                    </div>
+                    <span class="frame-label">Mulai</span>
+                  </div>
+                  <div>
+                    <div class="dropzone" id="dropzoneEnd" tabindex="0">
+                      <input type="file" id="fileEnd" accept="image/*" hidden />
+                      <img id="endThumb" alt="Pratinjau frame akhir" hidden />
+                      <div class="dropzone-empty" id="endEmpty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.4-4.4a1 1 0 0 0-1.4 0L8 18"/></svg>
+                        <strong>Frame Akhir</strong>
+                        <small>Opsional — akhir transisi</small>
+                      </div>
+                      <button class="thumb-remove" id="btnRemoveEnd" type="button" hidden aria-label="Hapus frame akhir">×</button>
+                    </div>
+                    <span class="frame-label">Akhir (crossfade demo)</span>
+                  </div>
+                </div>
+                <p class="field-hint" id="endFrameNote">Di Mode Demo, video akan crossfade mulus dari frame awal ke frame akhir di pertengahan durasi, di samping gerakan kamera yang dipilih.</p>
+                <div class="sample-images">
+                  <span>Coba contoh:</span>
+                  <div id="sampleImages"></div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Gaya Visual</label>
+                <div class="style-grid" id="styleGrid"></div>
+              </div>
+
+              <div class="field">
+                <label>Pergerakan Kamera</label>
+                <div class="chip-row" id="cameraRow"></div>
+              </div>
+
+              <div class="settings-grid">
+                <div class="field">
+                  <label for="durationRange">Durasi <span class="field-value" id="durationValue">5 detik</span></label>
+                  <input type="range" id="durationRange" min="3" max="15" step="1" value="5" />
+                  <div class="range-marks"><span>3d</span><span>9d</span><span>15d</span></div>
+                </div>
+                <div class="field">
+                  <label for="motionRange">Kekuatan Gerakan <span class="field-value" id="motionValue">50%</span></label>
+                  <input type="range" id="motionRange" min="0" max="100" step="5" value="50" />
+                  <div class="range-marks"><span>Tenang</span><span>Dinamis</span></div>
+                </div>
+                <div class="field">
+                  <label for="creativityRange">Kreativitas <span class="field-value" id="creativityValue">50%</span></label>
+                  <input type="range" id="creativityRange" min="0" max="100" step="5" value="50" />
+                  <div class="range-marks"><span>Setia prompt</span><span>Bebas</span></div>
+                </div>
+                <div class="field">
+                  <label>Rasio Aspek</label>
+                  <div class="segmented" id="aspectRow">
+                    <button type="button" data-ratio="16:9" class="active">16:9<span>Lanskap</span></button>
+                    <button type="button" data-ratio="9:16">9:16<span>Portrait</span></button>
+                    <button type="button" data-ratio="1:1">1:1<span>Persegi</span></button>
+                    <button type="button" data-ratio="4:3">4:3<span>Klasik</span></button>
+                    <button type="button" data-ratio="21:9">21:9<span>Sinematik</span></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="resolutionSelect">Resolusi</label>
+                  <select id="resolutionSelect">
+                    <option value="480p">480p — Ringan &amp; Cepat</option>
+                    <option value="720p" selected>720p — Seimbang</option>
+                    <option value="1080p">1080p — Full HD</option>
+                    <option value="4k">4K — Ultra HD</option>
+                  </select>
+                  <p class="field-hint" id="resolutionNote" hidden>Mode Demo merender maks. 720p di browser demi performa.</p>
+                </div>
+                <div class="field">
+                  <label for="fpsSelect">Frame Rate</label>
+                  <select id="fpsSelect">
+                    <option value="24">24 FPS — Film</option>
+                    <option value="30" selected>30 FPS — Standar</option>
+                    <option value="60">60 FPS — Sangat Halus</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label for="modelSelect">Model AI</label>
+                  <select id="modelSelect"></select>
+                  <p class="field-hint" id="engineInfo">Demo Engine v2 merender di browser (Canvas). Hasil WebM.</p>
+                </div>
+                <div class="field">
+                  <label for="seedInput">Seed</label>
+                  <div class="seed-row">
+                    <input type="number" id="seedInput" min="0" max="999999" placeholder="Acak" />
+                    <button class="tool-btn" id="btnRandomSeed" type="button" title="Seed acak">Acak</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="variantSelect">Jumlah Variasi <span class="field-value">Mode Demo</span></label>
+                  <select id="variantSelect">
+                    <option value="1" selected>1 video</option>
+                    <option value="2">2 variasi (batch)</option>
+                    <option value="3">3 variasi (batch)</option>
+                    <option value="4">4 variasi (batch)</option>
+                  </select>
+                  <p class="field-hint">Tiap variasi memakai seed turunan berbeda dan tersimpan sendiri di galeri. Provider nyata selalu 1 video per klik.</p>
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <label class="switch-field">
+                  <span><strong>Suara / Audio</strong><small>Ambience di demo; dialog &amp; SFX di provider nyata</small></span>
+                  <span class="switch"><input type="checkbox" id="soundToggle" /><i></i></span>
+                </label>
+                <label class="switch-field">
+                  <span><strong>Watermark</strong><small>Tanda “VidForge AI” di pojok video</small></span>
+                  <span class="switch"><input type="checkbox" id="watermarkToggle" checked /><i></i></span>
+                </label>
+                <label class="switch-field">
+                  <span><strong>Caption Prompt</strong><small>Tampilkan teks prompt sebagai subtitle di video demo</small></span>
+                  <span class="switch"><input type="checkbox" id="captionToggle" /><i></i></span>
+                </label>
+              </div>
+
+              <div class="cost-box">
+                <span>Estimasi biaya</span>
+                <strong id="costEstimate">≈ 10 kredit</strong>
+                <small id="costNote">Dipotong dari kredit demo Anda. Rendering berjalan real-time sesuai durasi.</small>
+              </div>
+
+              <div class="progress-wrap" id="progressWrap" hidden>
+                <div class="progress-head">
+                  <span id="progressStage">Menyiapkan…</span>
+                  <strong id="progressPct">0%</strong>
+                </div>
+                <div class="progress-track"><span id="progressBar"></span></div>
+              </div>
+
+              <div class="generate-actions">
+                <button class="btn btn-primary btn-generate" id="btnGenerate" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.6L18 9.3l-4.2 1.7L12 15.6l-1.8-4.6L6 9.3l4.2-1.7L12 3Z"/><path d="M5 16l.8 2L8 18.8l-2.2.8L5 22l-.8-2.4L2 18.8 4.2 18 5 16Z"/></svg>
+                  <span id="generateLabel">Generate Video</span>
+                </button>
+                <button class="btn btn-danger" id="btnCancelGenerate" type="button" hidden>Batalkan</button>
+              </div>
+              <p class="shortcut-hint">Tekan <kbd>Ctrl</kbd> + <kbd>Enter</kbd> untuk generate lebih cepat</p>
+            </div>
+
+            <!-- Panel Pratinjau -->
+            <div class="panel preview-panel">
+              <div class="preview-head">
+                <h2>Pratinjau Hasil</h2>
+                <span class="preview-badge" id="previewBadge">Siap dirender</span>
+              </div>
+              <div class="preview-stage" id="previewStage">
+                <canvas id="previewCanvas" width="1280" height="720" aria-label="Kanvas pratinjau render"></canvas>
+                <video id="resultVideo" controls playsinline loop hidden></video>
+                <div class="preview-placeholder" id="previewPlaceholder">
+                  <div class="placeholder-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="14" height="14" rx="2.5"/><path d="m16 10.5 6-3v9l-6-3"/><path d="M10 9.3v5.4l4.8-2.7L10 9.3Z" fill="currentColor" stroke="none"/></svg>
+                  </div>
+                  <strong>Video Anda akan muncul di sini</strong>
+                  <p>Tulis prompt, atur gaya &amp; kamera, lalu tekan <b>Generate Video</b>. Mode Demo merender langsung di browser Anda.</p>
+                </div>
+                <div class="processing-overlay" id="processingOverlay" hidden>
+                  <div class="spinner"></div>
+                  <strong id="processingText">Merender video…</strong>
+                  <small>Jangan tutup tab ini selama rendering demo berlangsung.</small>
+                </div>
+              </div>
+
+              <div class="result-actions" id="resultActions" hidden>
+                <button class="btn btn-primary" id="btnDownloadResult" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                  Unduh Video
+                </button>
+                <button class="btn btn-soft" id="btnFullscreen" type="button">Layar Penuh</button>
+                <button class="btn btn-soft" id="btnFavoriteResult" type="button">☆ Favorit</button>
+                <button class="btn btn-soft" id="btnCopyPrompt" type="button">Salin Prompt</button>
+                <button class="btn btn-soft" id="btnRegenerate" type="button">Buat Ulang</button>
+              </div>
+
+              <dl class="result-meta" id="resultMeta" hidden>
+                <div><dt>Model</dt><dd id="metaModel">—</dd></div>
+                <div><dt>Durasi</dt><dd id="metaDuration">—</dd></div>
+                <div><dt>Rasio</dt><dd id="metaRatio">—</dd></div>
+                <div><dt>Seed</dt><dd id="metaSeed">—</dd></div>
+                <div><dt>Ukuran</dt><dd id="metaSize">—</dd></div>
+                <div><dt>Dibuat</dt><dd id="metaCreated">—</dd></div>
+              </dl>
+
+              <div class="tips-box">
+                <h3>Tips Prompt Profesional</h3>
+                <ul>
+                  <li><b>Subjek + aksi + suasana:</b> “Rubah berjalan di padang saat golden hour, kabut tipis di kejauhan.”</li>
+                  <li><b>Sebutkan kamera:</b> drone maju, zoom perlahan, atau orbit setengah lingkaran.</li>
+                  <li><b>Tambahkan pencahayaan:</b> senja hangat, neon malam, cahaya pagi yang lembut.</li>
+                  <li><b>Isi prompt negatif</b> untuk menghindari watermark, flicker, dan blur.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== HALAMAN GALERI ===== -->
+        <section class="page" id="page-gallery">
+          <div class="toolbar panel-flat">
+            <div class="filter-chips" id="galleryFilters">
+              <button class="filter-chip active" data-filter="all" type="button">Semua</button>
+              <button class="filter-chip" data-filter="text" type="button">Text → Video</button>
+              <button class="filter-chip" data-filter="image" type="button">Image → Video</button>
+              <button class="filter-chip" data-filter="favorite" type="button">Favorit</button>
+            </div>
+            <label class="search-box grow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="gallerySearch" type="search" placeholder="Cari prompt…" />
+            </label>
+            <select id="sortSelect" aria-label="Urutkan galeri">
+              <option value="newest">Terbaru dulu</option>
+              <option value="oldest">Terlama dulu</option>
+              <option value="duration">Durasi terpanjang</option>
+              <option value="az">Judul A–Z</option>
+            </select>
+            <button class="btn btn-danger-soft" id="btnClearAll" type="button">Bersihkan Galeri</button>
+          </div>
+          <p class="section-note" id="galleryCountLabel">Belum ada video.</p>
+          <div class="gallery-grid" id="galleryGrid"></div>
+          <div class="empty-state" id="galleryEmpty">
+            <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="14" height="14" rx="2.5"/><path d="m16 10.5 6-3v9l-6-3"/></svg></div>
+            <h3>Galeri masih kosong</h3>
+            <p>Video yang Anda generate akan tersimpan otomatis di sini (metadata + file video di IndexedDB browser).</p>
+            <button class="btn btn-primary" id="btnEmptyCreate" type="button">Buat Video Pertama</button>
+          </div>
+        </section>
+
+        <!-- ===== HALAMAN TEMPLATE ===== -->
+        <section class="page" id="page-templates">
+          <div class="toolbar panel-flat">
+            <div class="filter-chips" id="templateCats"></div>
+          </div>
+          <p class="section-note">Klik template untuk langsung menggunakannya di Studio — prompt, gaya, kamera, dan rasio akan terisi otomatis.</p>
+          <div class="template-grid" id="templateGrid"></div>
+        </section>
+
+        <!-- ===== HALAMAN PENGATURAN ===== -->
+        <section class="page" id="page-settings">
+          <div class="settings-layout">
+            <div class="panel settings-panel">
+              <div class="panel-title">
+                <h2>Provider AI</h2>
+                <span class="status-dot" id="providerStatus"><i></i>Demo aktif</span>
+              </div>
+              <div class="field">
+                <label for="providerSelect">Engine / Provider</label>
+                <select id="providerSelect"></select>
+                <p class="field-hint" id="providerHint"></p>
+              </div>
+              <div id="apiKeyRow">
+                <div class="field">
+                  <label for="apiKeyInput">API Key</label>
+                  <div class="password-field">
+                    <input type="password" id="apiKeyInput" placeholder="sk-… / token provider Anda" autocomplete="off" />
+                    <button class="tool-btn small" id="btnToggleKey" type="button">Tampilkan</button>
+                  </div>
+                  <p class="field-hint">Disimpan hanya di browser ini (localStorage) dan diteruskan ke server proxy saat generate. Untuk tim, lebih aman simpan key di file <code>.env</code> server (lihat README).</p>
+                </div>
+              </div>
+              <div id="baseUrlRow" hidden>
+                <div class="field">
+                  <label for="baseUrlInput">Base URL Provider</label>
+                  <input type="url" id="baseUrlInput" placeholder="https://api.provider Anda/v1" />
+                </div>
+              </div>
+              <div id="providerModelRow" hidden>
+                <div class="field">
+                  <label for="providerModelInput">Nama Model Kustom</label>
+                  <input type="text" id="providerModelInput" placeholder="mis. model-video-1" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="modelSelectMirror">Model Terpilih</label>
+                <p class="field-hint" id="selectedModelLabel">Demo Engine v2</p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="btnSaveSettings" type="button">Simpan Pengaturan</button>
+                <button class="btn btn-soft" id="btnTestConnection" type="button">Tes Koneksi Server</button>
+              </div>
+              <p class="field-hint" id="healthStatus">Server: memeriksa…</p>
+            </div>
+
+            <div class="panel settings-panel">
+              <div class="panel-title"><h2>Default Generator</h2></div>
+              <div class="settings-grid single">
+                <div class="field">
+                  <label for="setDefaultRatio">Rasio Default</label>
+                  <select id="setDefaultRatio"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:3</option><option>21:9</option></select>
+                </div>
+                <div class="field">
+                  <label for="setDefaultResolution">Resolusi Default</label>
+                  <select id="setDefaultResolution"><option value="480p">480p</option><option value="720p">720p</option><option value="1080p">1080p</option><option value="4k">4K</option></select>
+                </div>
+                <div class="field">
+                  <label for="setDefaultDuration">Durasi Default</label>
+                  <select id="setDefaultDuration"><option value="3">3 detik</option><option value="5">5 detik</option><option value="8">8 detik</option><option value="10">10 detik</option><option value="15">15 detik</option></select>
+                </div>
+                <div class="field">
+                  <label for="setDefaultFps">FPS Default</label>
+                  <select id="setDefaultFps"><option value="24">24 FPS</option><option value="30">30 FPS</option><option value="60">60 FPS</option></select>
+                </div>
+              </div>
+              <label class="switch-field">
+                <span><strong>Suara default</strong><small>Provider nyata akan meminta audio bila didukung</small></span>
+                <span class="switch"><input type="checkbox" id="setSound" /><i></i></span>
+              </label>
+              <label class="switch-field">
+                <span><strong>Watermark default</strong><small>Tampilkan teks VidForge AI di video demo</small></span>
+                <span class="switch"><input type="checkbox" id="setWatermark" checked /><i></i></span>
+              </label>
+              <label class="switch-field">
+                <span><strong>Tema terang</strong><small>Berlaku untuk seluruh aplikasi</small></span>
+                <span class="switch"><input type="checkbox" id="setTheme" /><i></i></span>
+              </label>
+            </div>
+
+            <div class="panel settings-panel">
+              <div class="panel-title"><h2>Penyimpanan &amp; Data</h2></div>
+              <dl class="data-list">
+                <div><dt>Estimasi penyimpanan browser</dt><dd id="storageInfo">Menghitung…</dd></div>
+                <div><dt>Video tersimpan</dt><dd id="storageCount">0</dd></div>
+                <div><dt>Kredit demo terpakai</dt><dd id="storageCredits">0</dd></div>
+              </dl>
+              <div class="btn-row wrap">
+                <button class="btn btn-soft" id="btnExportHistory" type="button">Ekspor Riwayat (JSON)</button>
+                <button class="btn btn-soft" id="btnResetCredits" type="button">Isi Ulang Kredit Demo</button>
+                <button class="btn btn-danger-soft" id="btnClearHistory" type="button">Hapus Semua Video</button>
+                <button class="btn btn-danger-soft" id="btnResetSettings" type="button">Reset Semua Pengaturan</button>
+              </div>
+              <p class="field-hint">Video hasil render demo disimpan sebagai blob di IndexedDB browser ini. Menghapus riwayat akan menghapus file videonya juga.</p>
+            </div>
+
+            <div class="panel settings-panel">
+              <div class="panel-title"><h2>Tentang VidForge AI</h2></div>
+              <p class="about-text"><strong>VidForge AI v1.1.0</strong> adalah studio generator video berbasis web: Text-to-Video, Image-to-Video (frame awal &amp; akhir), 12 gaya visual, 9 gerakan kamera, template prompt profesional, galeri persisten, dan dukungan provider nyata via server proxy (Runway, Luma, Kling, OpenAI Sora, atau endpoint kustom OpenAI-compatible).</p>
+              <ul class="about-list">
+                <li>Mode Demo tidak memerlukan API key — render terjadi 100% di browser.</li>
+                <li>Mode provider nyata memerlukan API key berbayar dari provider pilihan Anda.</li>
+                <li>Tanpa database &amp; tanpa dependency npm — cukup jalankan <code>node server.js</code>.</li>
+                <li>v1.1: crossfade frame awal→akhir di demo, ambience suara demo, caption prompt, batch variasi, dan PWA yang bisa di-install.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">VidForge AI — dibuat untuk kreator. Render demo berjalan lokal di browser; provider nyata mengikuti ketentuan API masing-masing.</footer>
+    </div>
+  </div>
+
+  <!-- Modal pratinjau galeri -->
+  <div class="modal-backdrop" id="previewModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="btnModalClose" type="button" aria-label="Tutup">×</button>
+      <div class="modal-media">
+        <video id="modalVideo" controls playsinline loop hidden></video>
+        <img id="modalThumb" alt="Thumbnail video" hidden />
+      </div>
+      <h3 id="modalTitle">Video</h3>
+      <p class="modal-prompt" id="modalPrompt"></p>
+      <dl class="result-meta" id="modalMeta"></dl>
+      <div class="btn-row wrap">
+        <button class="btn btn-primary" id="btnModalDownload" type="button">Unduh Video</button>
+        <button class="btn btn-soft" id="btnModalReuse" type="button">Pakai Ulang Pengaturan</button>
+        <button class="btn btn-soft" id="btnModalFav" type="button">Favorit</button>
+        <button class="btn btn-danger-soft" id="btnModalDelete" type="button">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal konfirmasi -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal modal-small" role="alertdialog" aria-modal="true">
+      <h3>Konfirmasi</h3>
+      <p id="confirmText">Anda yakin?</p>
+      <div class="btn-row end">
+        <button class="btn btn-soft" id="btnConfirmNo" type="button">Batal</button>
+        <button class="btn btn-danger" id="btnConfirmYes" type="button">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "VidForge AI — Video Generator Studio",
+  "short_name": "VidForge AI",
+  "description": "Generator Text-to-Video & Image-to-Video. Mode demo lokal tanpa API key, atau hubungkan provider AI Anda.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070812",
+  "theme_color": "#7c3aed",
+  "lang": "id",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
